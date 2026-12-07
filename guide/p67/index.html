@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오마주 3D펜 P67 사용·자가진단 안내</title>
+<meta name="description" content="오마주 3D펜 P67 사용법, 표시등 자가진단, 필라멘트 막힘 해결, 고장 없이 오래 쓰는 방법, A/S 안내">
+<meta property="og:title" content="오마주 3D펜 P67 사용·자가진단 안내">
+<meta property="og:description" content="표시등 확인 → 막힘 해결 → 그래도 안 되면 A/S. 순서대로 따라 해 보세요.">
+<meta property="og:image" content="https://homagelab.kr/guide/p67/img/clog0.jpg">
+<meta property="og:url" content="https://homagelab.kr/guide/p67/">
+<link rel="canonical" href="https://homagelab.kr/guide/p67/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="오마주 HOMAGE">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/img/logo.png">
+<meta property="og:type" content="website">
+<style>
+:root{--gold:#D9B870;--deep:#C7A35D;--text-gold:#86692F;--bg-soft:#FAF4E6;--line:#EBDDBA;--ink:#1A1712;--graphite:#141519}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#24221e;background:#fff;line-height:1.65;font-size:16px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 48px}
+header{background:var(--graphite);color:#fff;padding:26px 18px 22px;text-align:center}
+header .brand{color:var(--gold);font-weight:800;letter-spacing:.18em;font-size:13px}
+header h1{margin:8px 0 6px;font-size:23px;line-height:1.35}
+header p{margin:0;color:#cfc8b8;font-size:14px}
+nav.toc{margin:18px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav.toc a{display:block;padding:11px 12px;border:1px solid var(--line);background:var(--bg-soft);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}
+nav.toc a span{display:block;font-weight:400;font-size:12.5px;color:#6d6656}
+section{margin-top:30px;scroll-margin-top:12px}
+h2{font-size:20px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+h2 small{display:block;font-size:13px;color:var(--text-gold);font-weight:700;letter-spacing:.06em}
+h3{font-size:17px;margin:18px 0 6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.soft{background:var(--bg-soft)}
+.warn{border-color:#f0c2b8;background:#fff6f3}
+.warn b{color:#b23a1e}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.led{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.led .dots{font-size:22px;line-height:1.2;white-space:nowrap}
+.led .t{display:block;font-weight:800}
+.btn{display:block;text-align:center;padding:14px;border-radius:12px;margin:10px 0;font-weight:800;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#F0DCA8 0%,#D9B870 55%,#C7A35D 100%)}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+details{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:800;background:var(--bg-soft);list-style:none;position:relative;padding-right:40px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:16px;top:13px;color:var(--text-gold);font-weight:800}
+details[open] summary::after{content:"－"}
+summary small{display:block;font-weight:400;font-size:13.5px;color:#5f594c}
+details .body{padding:12px 16px 16px}
+img{max-width:100%;height:auto;display:block;border-radius:10px;margin:8px auto}
+.video{position:relative;width:100%;max-width:340px;margin:10px auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.num{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;margin-right:6px}
+.muted{color:#6d6656;font-size:14px}
+footer{margin-top:36px;padding:20px 18px;background:var(--graphite);color:#cfc8b8;text-align:center;font-size:13.5px}
+footer b{color:var(--gold)}
+footer a{color:#F3E2B6}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">HOMAGE · 오마주</div>
+  <h1>3D펜 P67<br>사용 · 자가진단 안내</h1>
+  <p>위에서부터 순서대로 따라 해 보세요.<br>대부분 집에서 바로 해결됩니다 😊</p>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <a href="#start">① 처음 사용할 때<span>전원 · 예열 · 필라멘트</span></a>
+  <a href="#led">② 표시등 자가진단<span>불 상태로 원인 찾기</span></a>
+  <a href="#clog">③ 안 나올 때<span>막힘 해결 1~4단계</span></a>
+  <a href="#tips">④ 자주 묻는 질문<span>흘러나옴 · 온도 · 재료</span></a>
+  <a href="#care">⑤ 오래 쓰는 법<span>꼭 지킬 4가지 · 필라멘트 빼기</span></a>
+  <a href="#as">⑥ 그래도 안 되면<span>A/S · 보증 안내</span></a>
+</nav>
+
+<!-- ① 처음 사용 -->
+<section id="start">
+  <h2><small>STEP 1</small>처음 사용할 때</h2>
+  <div class="card">
+    <p><span class="num">1</span><b>전원 연결</b> — 출력(OUTPUT)이 5V 2A 이상인 어댑터에 USB 케이블을 <b>단단히</b> 꽂아 주세요.</p>
+    <p><span class="num">2</span><b>약 1분 예열</b> — 🔴 빨간불 + 🟢 초록불이 모두 켜지면 사용 준비 끝!</p>
+    <p><span class="num">3</span><b>필라멘트 넣기</b> — 끝을 가위로 <b>반듯하게</b> 잘라 투입구에 넣어 주세요.</p>
+    <p style="margin-bottom:0"><span class="num">4</span><b>사출</b> — 버튼을 한 번 누르면 나오고, 다시 누르면 멈춥니다. (속도는 일정한 정속형)</p>
+  </div>
+  <div class="card warn">
+    <b>⚡ 전원이 가장 중요해요</b>
+    <ul>
+      <li>펜 1대당 <b>5V 2A 이상</b>이 꼭 필요합니다 (권장이 아니라 필수).</li>
+      <li>멀티 충전기·듀얼 어댑터에 여러 대를 함께 꽂으면 포트당 2A 미만이 되어 <b>모터가 약해지거나 작동하지 않을 수</b> 있어요.</li>
+      <li>컴퓨터 USB 포트도 힘이 부족할 수 있어요. 어댑터는 제품에 들어 있지 않습니다.</li>
+      <li>사출 속도는 어댑터 상태에 따라 조금씩 달라질 수 있어요 (초당 약 3~5mm).</li>
+    </ul>
+  </div>
+  <h3>🔌 내 어댑터가 2A인지 확인하는 법</h3>
+  <img src="img/adapter.jpg" alt="어댑터 출력(OUTPUT) 5V 2A 확인 방법" loading="lazy">
+  <div class="card soft">
+    <b>🧵 필라멘트</b>
+    <ul>
+      <li><b>PLA 1.75mm 전용</b>입니다. 본품에 3색(각 3m)이 들어 있어 바로 써 보실 수 있어요.</li>
+      <li>PCL(저온용) 필라멘트를 넣으면 물처럼 흘러내리고 타는 냄새가 나며, 고장 원인이 됩니다.</li>
+      <li>사용 연령: 만 14세 이상 (초등학생은 보호자·선생님 지도 아래 사용해 주세요).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ② 표시등 -->
+<section id="led">
+  <h2><small>STEP 2</small>표시등 자가진단</h2>
+  <p class="muted">전원을 연결하고 약 1분 뒤 펜의 'PLA' 표시창 양쪽 불을 봐 주세요.</p>
+  <div class="led"><div class="dots">🔴🟢</div><div><span class="t">빨간불 + 초록불 모두 켜짐</span>정상 예열 상태예요. 그런데 필라멘트가 안 나오면 → <a href="#clog">③ 막힘 해결</a>로 가 주세요.<br>불은 다 켜지는데 버튼을 눌러도 <b>모터 소리가 없으면</b>, 투입구 쪽에 필라멘트 조각이 끼어 있는 경우예요 → 전원을 빼고 식힌 뒤 투입구 안쪽 조각을 빼내고 다시 예열해 보세요.</div></div>
+  <div class="led"><div class="dots">🔴⚫</div><div><span class="t">빨간불만 켜지고 초록불이 안 켜짐</span>노즐 쪽 점검이 필요한 상태예요. 전원을 꽂아 둔 채 오래 두면 노즐이 과열되는 경우가 많습니다 → <a href="#as">⑥ A/S 안내</a></div></div>
+  <div class="led"><div class="dots">⚫⚫</div><div><span class="t">불이 하나도 안 켜짐</span>대부분 전원 문제예요. <b>다른 어댑터·다른 케이블</b>로 바꿔 한 번 더 확인해 주세요. 그래도 안 켜지면 → <a href="#as">⑥ A/S 안내</a></div></div>
+  <a class="btn ghost" href="https://blog.naver.com/hlabkor/222868166650" target="_blank" rel="noopener">🧩 자가진단 자세히 보기 (블로그)</a>
+</section>
+
+<!-- ③ 막힘 -->
+<section id="clog">
+  <h2><small>STEP 3</small>필라멘트가 안 나올 때 (막힘)</h2>
+  <p>쉬운 방법부터 차례대로 해 보세요. 전체 순서를 먼저 한눈에 보시려면 아래 그림을 참고하세요.</p>
+  <img src="img/clog0.jpg" alt="막힘 해결 순서 한눈에 보기" loading="lazy">
+
+  <details>
+    <summary>1단계 · 필라멘트가 조금 들어가다 멈춰요<small>→ 구성품 노즐 클리너로 밀어내기</small></summary>
+    <div class="body">
+      <ul>
+        <li>초록불이 켜진 상태에서 사출 버튼을 눌러 모터가 도는 동안</li>
+        <li>구성품 노즐 클리너를 투입구에 넣어 천천히 꾸욱꾸욱 밀어 주세요</li>
+        <li>뚫리면 새 필라멘트를 넣어 잘 나오는지 확인해요</li>
+      </ul>
+      <img src="img/clog1.jpg" alt="노즐 클리너로 밀어내기" loading="lazy">
+      <div class="card warn" style="margin-top:8px"><b>구성품 노즐 클리너만 사용하세요.</b> 끝이 동그란 고리로 말린 가는 철사(지름 1.75mm · 길이 180mm)예요. 다른 철사·바늘은 펜 안쪽을 손상시킬 수 있어요. 클리너가 없으면 PLA 필라멘트로 강하게 밀어 보세요.</div>
+      <img src="img/cleaner.jpg" alt="구성품 노즐 클리너 실물" loading="lazy" style="max-width:320px">
+    </div>
+  </details>
+
+  <details>
+    <summary>2단계 · 투입구 밖으로 필라멘트가 삐져나와 굳었어요<small>→ 퇴출 버튼 1번 누른 뒤 플라이어로 빼기</small></summary>
+    <div class="body">
+      <ul>
+        <li>초록불 상태에서 퇴출 버튼을 한 번 눌러 주세요 (모터가 툭툭 움직여요)</li>
+        <li>롱노즈 플라이어로 필라멘트를 잡고 부드럽게 당겨 빼 주세요</li>
+        <li><b>퇴출 없이 힘으로 당기면 모터가 손상될 수 있어요</b></li>
+      </ul>
+      <img src="img/clog2.jpg" alt="퇴출 후 플라이어로 빼기" loading="lazy">
+    </div>
+  </details>
+
+  <details>
+    <summary>3단계 · 펜촉을 열었더니 안쪽에 굳어 있어요<small>→ 전원 분리·식힌 뒤 플라이어로 빼기</small></summary>
+    <div class="body">
+      <ul>
+        <li>반드시 전원을 분리하고 펜이 충분히 식은 뒤 해 주세요</li>
+        <li>굳은 필라멘트를 플라이어로 단단히 잡고, 조금씩 천천히 당겨 빼 주세요 (중간에 끊기면 안에 남을 수 있어요)</li>
+        <li>펜촉을 원래대로 단단히 조립 → 전원 연결 → 1분 예열 후 사출 확인</li>
+      </ul>
+      <div class="card warn"><b>⚠️ 전원을 연결하면 펜촉이 매우 뜨겁습니다.</b> 손으로 만지지 마세요.</div>
+      <img src="img/clog3.jpg" alt="펜촉 분리 후 플라이어로 빼기" loading="lazy">
+    </div>
+  </details>
+
+  <details>
+    <summary>4단계 · 1~3단계로도 안 뚫려요<small>→ 직접 분해하지 말고 본사 A/S</small></summary>
+    <div class="body">
+      <p>펜 몸통을 직접 분해하면 모터 뭉치를 빼는 과정에서 <b>기어가 파손</b>될 수 있어요. 본사에서 분해해 깨끗이 클리닝해 드립니다 → <a href="#as">⑥ A/S 안내</a></p>
+      <img src="img/clog4.jpg" alt="본사 A/S 분해 클리닝" loading="lazy">
+    </div>
+  </details>
+</section>
+
+<!-- ④ FAQ -->
+<section id="tips">
+  <h2><small>STEP 4</small>자주 묻는 질문</h2>
+  <details>
+    <summary>멈췄는데도 필라멘트가 조금 더 나와요</summary>
+    <div class="body">
+      <p><b>정상 현상이에요.</b> 사출을 멈춰도 펜촉 안에 이미 녹아 있던 필라멘트가 남은 열 때문에 조금 더 흘러나옵니다.</p>
+      <ul>
+        <li>선이 끝나기 조금 전에 미리 버튼을 눌러 멈춰 주세요. 남은 필라멘트가 나오며 자연스럽게 마무리돼요</li>
+        <li>한 번에 길게 그리기보다 「사출 → 정지 → 사출」로 끊어서 작업하면 훨씬 깔끔해요</li>
+        <li>2분 이상 쉴 때는 어댑터를 빼 두세요</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>온도나 속도를 조절할 수 있나요?</summary>
+    <div class="body"><p>P67은 PLA 필라멘트에 맞춰 온도가 정해져 있고, 사출 속도도 일정한 <b>정속형</b>이에요. 손가락 지지대는 고정된 부품이며 속도 조절 레버가 아닙니다. 끊어서 그리는 방식에 익숙해지시면 훨씬 편해요 😊</p></div>
+  </details>
+  <details>
+    <summary>도안 위에 그릴 투명지가 없어요</summary>
+    <div class="body">
+      <ul>
+        <li>클리어파일(L자 파일)이나 투명 지퍼백 : 도안을 안에 넣고 그 위에 그려 주세요</li>
+        <li>종이 도안만 있을 때 : 도안 위에 투명 테이프를 넓게 붙이고 그 위에 그려 주세요</li>
+        <li>다 그린 뒤 1~2분 식히고 살살 떼어 내면 깔끔하게 떨어져요</li>
+      </ul>
+      <p class="muted">💡 테두리 선을 먼저 그리고 안쪽을 채우면 모양이 잘 잡혀요.</p>
+    </div>
+  </details>
+  <details>
+    <summary>필라멘트를 더 사고 싶어요</summary>
+    <div class="body"><p>오마주 PLA 필라멘트 24색 패키지(색상별 10m × 24색, 총 240m)를 추가로 주문하시면 됩니다. 투명·반투명 7색과 형광 색상도 함께 들어 있어요. 투명 단색만 묶은 상품은 판매하지 않아요.</p></div>
+  </details>
+</section>
+
+<!-- ⑤ 관리 -->
+<section id="care">
+  <h2><small>STEP 5</small>고장 없이 오래 쓰는 방법</h2>
+  <div class="card soft">
+    <p><span class="num">1</span><b>사용 후 필라멘트는 꼭 빼서 보관</b><br><span class="muted">필라멘트를 끼운 채 두면 안에서 녹았다 굳으며 길을 막아요. 막힘의 가장 흔한 원인입니다.</span></p>
+    <p><span class="num">2</span><b>2분 이상 안 쓸 때는 전원 분리</b><br><span class="muted">켜 둔 채 오래 두면 노즐이 과열되어 고장 원인이 됩니다.</span></p>
+    <p><span class="num">3</span><b>필라멘트 끝은 가위로 반듯하게</b><br><span class="muted">비스듬하거나 뭉친 끝은 투입구에서 걸려 막힐 수 있어요.</span></p>
+    <p style="margin-bottom:0"><span class="num">4</span><b>USB 케이블은 단단히, 어댑터는 안정적인 것으로</b><br><span class="muted">느슨하면 단자에서 스파크가 생겨 케이블이 손상될 수 있어요. 저출력·노후 어댑터는 사출 속도를 불안정하게 만들어요.</span></p>
+  </div>
+  <h3>✂️ 다 쓴 뒤 필라멘트 빼는 방법</h3>
+  <p class="muted">모두 전원을 연결해 🔴🟢 빨간불·초록불이 켜진 상태(약 1분 예열)에서 해 주세요.</p>
+  <details open>
+    <summary>① 필라멘트가 투입구 밖으로 보일 때<small>→ 퇴출 버튼을 누르고 손으로 살살 당기기</small></summary>
+    <div class="body">
+      <ul>
+        <li>퇴출 버튼을 눌러 주세요. 필라멘트가 뒤쪽 투입구로 밀려 나와요</li>
+        <li>나온 필라멘트를 손으로 살살 당겨 빼 주세요</li>
+      </ul>
+      <img src="img/after_pull.jpg" alt="퇴출 후 손으로 필라멘트 빼기" loading="lazy">
+    </div>
+  </details>
+  <details>
+    <summary>② 다 써서 밖에선 안 보이는데 펜 안에 남아 있을 때<small>→ 남은 필라멘트를 모두 밀어낸 뒤 비우기</small></summary>
+    <div class="body">
+      <p>눈에는 안 보여도 펜 안에 필라멘트가 조금 남아 있는 경우가 많아요. 아래 둘 중 편한 방법으로 모두 빼 주세요.</p>
+      <h3 style="margin-top:6px">방법 A · 노즐 클리너로 밀기</h3>
+      <ul><li>사출 버튼을 누른 뒤, 구성품 노즐 클리너(가는 철사)를 투입구에 넣고 꾹꾹 눌러 남은 필라멘트가 펜촉으로 모두 나오게 해 주세요</li></ul>
+      <img src="img/after_cleaner.jpg" alt="노즐 클리너로 남은 필라멘트 밀어내기" loading="lazy">
+      <h3>방법 B · 새 필라멘트로 밀기</h3>
+      <ul>
+        <li>새 필라멘트를 넣고 사출해 남아 있던 필라멘트를 펜촉으로 다 밀어내 주세요</li>
+        <li><b>새 필라멘트 끝이 투입구 밖으로 보이게 남겨 두세요</b> — 그래야 완전히 뺄 수 있어요</li>
+        <li>사출을 멈춘 뒤 ①처럼 퇴출 버튼으로 새 필라멘트를 빼 주세요</li>
+      </ul>
+      <img src="img/after_newfil.jpg" alt="새 필라멘트를 넣어 남은 필라멘트 밀어내기" loading="lazy">
+    </div>
+  </details>
+  <div class="card warn"><b>⚠️ 퇴출 버튼 없이 힘으로 잡아당기면 모터가 손상될 수 있어요.</b> 펜촉은 매우 뜨거우니 손으로 만지지 마세요. 다 빼면 전원을 분리해 주세요.</div>
+  <h3>🎥 고장 예방 핵심 영상</h3>
+  <div class="video"><iframe src="https://www.youtube.com/embed/Z0VnDsqyC-s" title="오마주 3D펜 고장 예방 핵심" allowfullscreen loading="lazy"></iframe></div>
+  <a class="btn ghost" href="https://www.youtube.com/shorts/Z0VnDsqyC-s" target="_blank" rel="noopener">▶ 유튜브에서 영상 보기</a>
+  <a class="btn ghost" href="https://blog.naver.com/hlabkor/223857546416" target="_blank" rel="noopener">🧩 고장 없이 오래 쓰는 방법 (블로그)</a>
+</section>
+
+<!-- ⑥ A/S -->
+<section id="as">
+  <h2><small>STEP 6</small>그래도 안 되면 · A/S 안내</h2>
+  <div class="card">
+    <ul>
+      <li>오마주 제품은 <b>구매일로부터 2년간 무상 보증</b>됩니다.</li>
+      <li>사용 중 생긴 과실이나 단순 막힘은 수리비 없이 <b>왕복 택배비(6,000원)</b>만 발생해요.</li>
+      <li>부품 교체가 필요하면 점검 결과와 비용을 <b>먼저 안내</b>드리고, 확인해 주신 뒤에 진행합니다.</li>
+      <li>회수는 오마주에서 CJ대한통운으로 접수해 드려요. 3D펜은 입고 후 1~2일 안에 처리됩니다 (배송·주말·공휴일 제외).</li>
+    </ul>
+  </div>
+  <div class="card soft">
+    <b>📮 문의하실 때 이렇게 남겨 주시면 빨라요</b>
+    <ul>
+      <li>구매하신 곳과 대략적인 구매 시기</li>
+      <li>표시등 상태 (🔴🟢 / 🔴⚫ / ⚫⚫)</li>
+      <li>버튼을 눌렀을 때의 <b>짧은 영상</b> 또는 사진</li>
+      <li>여러 대라면 몇 대가 같은 증상인지</li>
+    </ul>
+  </div>
+  <a class="btn" href="http://pf.kakao.com/_fWvhs/chat" target="_blank" rel="noopener">💬 카카오톡으로 문의하기</a>
+  <p class="muted" style="text-align:center">상담 시간 평일 10:00~16:00 (점심 12:00~13:00)<br>☎ 070-7882-9000</p>
+</section>
+</div>
+
+<footer>
+  <b>HOMAGE · 오마주</b><br>Satisfying goods &amp; Values
+</footer>
+</body>
+</html>
