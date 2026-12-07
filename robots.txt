@@ -1,0 +1,17 @@
+# 오마주 HOMAGE — https://homagelab.kr
+User-agent: *
+Allow: /
+
+# 네이버
+User-agent: Yeti
+Allow: /
+
+# 다음
+User-agent: Daum
+Allow: /
+
+# 빙
+User-agent: bingbot
+Allow: /
+
+Sitemap: https://homagelab.kr/sitemap.xml

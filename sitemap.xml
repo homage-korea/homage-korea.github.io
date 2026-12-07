@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://homagelab.kr/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://homagelab.kr/img/hero.webp</image:loc><image:title>오마주 P67 3D펜</image:title></image:image>
+    <image:image><image:loc>https://homagelab.kr/img/pens.webp</image:loc><image:title>오마주 3D펜 P67 파스텔 4색</image:title></image:image>
+    <image:image><image:loc>https://homagelab.kr/img/pla.webp</image:loc><image:title>오마주 PLA 필라멘트 24색</image:title></image:image>
+    <image:image><image:loc>https://homagelab.kr/img/filter.webp</image:loc><image:title>미니가습기 호환 필터</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://homagelab.kr/links/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
