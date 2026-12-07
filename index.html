@@ -151,6 +151,28 @@ h2{font:600 clamp(30px,3.6vw,44px)/1.1 "Fredoka","Noto Sans KR",sans-serif;margi
 .list a:hover b{color:var(--mint-ink)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 
+.faq{background:var(--peach)}
+.faq .tag{color:#b4621f}
+.faq .grid2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.faq h2{font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.faq .sub{color:var(--mute);margin:0 0 18px}
+.faq .ask{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}
+.faq .ask:hover{color:var(--mint-ink)}
+.qa{margin:0}
+.qa details{background:var(--card);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:18px 54px 18px 22px;font-weight:700;font-size:16px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;margin-top:-6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .18s}
+.qa details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.qa .a{padding:0 22px 20px;color:var(--mute);font-size:15px;line-height:1.75}
+.qa .a p{margin:0 0 8px}
+.qa .a p:last-child{margin-bottom:0}
+.qa .a a{color:var(--mint-ink);font-weight:600}
+.qa h3{font:600 13px "Fredoka",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b4621f;margin:22px 0 10px}
+.qa h3:first-child{margin-top:0}
+@media(max-width:860px){.faq .grid2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .faq .tag,:root:not([data-theme="light"]) .qa h3{color:#e0a86a}}
+
 .contact{background:var(--sky)}
 .contact .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
 .contact p{margin:8px 0 0;color:var(--mute)}
@@ -280,6 +302,92 @@ footer .note{margin-top:12px}
     "@type": "ImageObject",
     "url": "https://homagelab.kr/img/hero.webp"
    }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://homagelab.kr/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "3D펜은 몇 살부터 쓸 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "만 14세 이상 제품이에요. 노즐이 180~210℃까지 올라가기 때문에, 초등학생은 보호자나 선생님이 함께 봐 주셔야 해요. 더 어린 아이에게는 저온 3D펜이 맞습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "충전기(어댑터)가 들어 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "어댑터는 들어 있지 않아요. 5V 2A 이상 어댑터를 펜 1대당 하나씩 준비해 주세요. 멀티 충전기나 듀얼 어댑터에 여러 대를 꽂으면 포트당 2A가 안 돼서 출력이 약해집니다. 어댑터 겉면 OUTPUT 줄에서 5V 2A를 확인해 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "필라멘트는 따로 사야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "P67 세트에 PLA 3색(각 3m)이 들어 있어 받으시면 바로 쓰실 수 있어요. 더 필요하시면 PLA 24색 패키지를 추가로 주문해 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "다른 브랜드 3D펜에도 오마주 필라멘트를 쓸 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1.75mm PLA를 쓰는 3D펜이면 대부분 호환됩니다. 다만 PCL 전용 저온펜에는 넣으면 안 돼요 — 굵기가 같아도 녹는 온도가 달라 고장의 원인이 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "필라멘트가 안 나와요.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "대부분 고장이 아니라 펜 안에서 필라멘트가 굳어 막힌 상태예요. 자가진단 안내를 따라 하시면 집에서 5분이면 해결되는 경우가 많습니다. 그래도 안 되면 분해하지 마시고 카카오 채널로 알려 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "필터 길이를 어떻게 고르나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "쓰시던 필터의 길이를 재서 같은 길이를 고르시면 돼요. 지름 8mm에 길이 150·165·168·200mm가 있고, 길면 가위로 잘라 맞춰 쓰셔도 됩니다. 잘 모르시겠으면 가습기 모델명이나 사진을 카카오 채널로 보내 주세요. 맞는 크기를 확인해 드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "필터 소재는 안전한가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SGS 인증을 받은 소재로 만들고, 생산은 중국 OEM입니다. 인증서 원본이 필요하시면 성함과 연락처를 적어 hlabkor@naver.com으로 보내 주시면 전달해 드려요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A/S 기간과 비용은 어떻게 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "구매일로부터 2년 무상 보증입니다. 구매 후 1개월 안에는 원인을 따지지 않고 왕복 택배비와 부품 교체 비용을 오마주가 부담해 드려요. 그 이후 단순 막힘은 수리비 없이 왕복 택배비만 드시면 됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "세금계산서를 받을 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "기관·단체 직거래는 전자세금계산서를 발행해 드립니다. 네이버 스마트스토어·쿠팡에서 구매하신 건은 결제 증빙을 각 쇼핑몰에서 발급받으셔야 해요. 거래명세서는 오마주가 따로 만들어 드릴 수 있으니 알려 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "단체 주문은 어떻게 진행하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "카카오 채널이나 메일로 기관명·상품·수량·필요하신 날짜를 알려 주시면 견적서를 보내 드려요. 견적서·거래명세서·전자세금계산서·사업자등록증·통장사본까지 갖춰 드립니다. 단체·기관 담당 직통은 010-2573-2421입니다."
+     }
+    }
+   ]
   }
  ]
 }
@@ -294,6 +402,7 @@ footer .note{margin-top:12px}
       <li><a href="#products">Products</a></li>
       <li><a href="#school">For Schools</a></li>
       <li><a href="#help">Help</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
   </div>
@@ -420,6 +529,62 @@ footer .note{margin-top:12px}
         <li><a href="https://www.instagram.com/homage.korea/"><div><b>Instagram</b><span>@homage.korea</span></div><em>보기 →</em></a></li>
         <li><a href="links/"><div><b>오마주 링크 모음</b><span>판매처·문의를 한 화면에</span></div><em>보기 →</em></a></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap grid2">
+    <div>
+      <p class="tag">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">여기에 없는 것은 카카오 채널로 물어봐 주세요. 평일 10:00~16:00에 답해 드려요.</p>
+      <a class="ask" href="https://pf.kakao.com/_fWvhs/chat">카카오로 물어보기 →</a>
+    </div>
+    <div class="qa">
+        <h3>3D펜</h3>
+        <details>
+          <summary>3D펜은 몇 살부터 쓸 수 있나요?</summary>
+          <div class="a"><p>만 14세 이상 제품이에요. 노즐이 180~210℃까지 올라가기 때문에, 초등학생은 보호자나 선생님이 함께 봐 주셔야 해요. 더 어린 아이에게는 저온 3D펜이 맞습니다.</p></div>
+        </details>
+        <details>
+          <summary>충전기(어댑터)가 들어 있나요?</summary>
+          <div class="a"><p>어댑터는 들어 있지 않아요. <b>5V 2A 이상</b> 어댑터를 펜 1대당 하나씩 준비해 주세요. 멀티 충전기나 듀얼 어댑터에 여러 대를 꽂으면 포트당 2A가 안 돼서 출력이 약해집니다. 어댑터 겉면 OUTPUT 줄에서 5V 2A를 확인해 주세요.</p></div>
+        </details>
+        <details>
+          <summary>필라멘트는 따로 사야 하나요?</summary>
+          <div class="a"><p>P67 세트에 PLA 3색(각 3m)이 들어 있어 받으시면 바로 쓰실 수 있어요. 더 필요하시면 PLA 24색 패키지를 추가로 주문해 주세요.</p></div>
+        </details>
+        <details>
+          <summary>다른 브랜드 3D펜에도 오마주 필라멘트를 쓸 수 있나요?</summary>
+          <div class="a"><p>1.75mm PLA를 쓰는 3D펜이면 대부분 호환됩니다. 다만 PCL 전용 저온펜에는 넣으면 안 돼요 — 굵기가 같아도 녹는 온도가 달라 고장의 원인이 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>필라멘트가 안 나와요.</summary>
+          <div class="a"><p>대부분 고장이 아니라 펜 안에서 필라멘트가 굳어 막힌 상태예요. <a href="https://blog.naver.com/hlabkor/222868166650">자가진단 안내</a>를 따라 하시면 집에서 5분이면 해결되는 경우가 많습니다. 그래도 안 되면 분해하지 마시고 <a href="https://pf.kakao.com/_fWvhs/chat">카카오 채널</a>로 알려 주세요.</p></div>
+        </details>
+        <h3>미니가습기 필터</h3>
+        <details>
+          <summary>필터 길이를 어떻게 고르나요?</summary>
+          <div class="a"><p>쓰시던 필터의 길이를 재서 같은 길이를 고르시면 돼요. 지름 8mm에 길이 150·165·168·200mm가 있고, 길면 가위로 잘라 맞춰 쓰셔도 됩니다. 잘 모르시겠으면 가습기 모델명이나 사진을 <a href="https://pf.kakao.com/_fWvhs/chat">카카오 채널</a>로 보내 주세요. 맞는 크기를 확인해 드립니다.</p></div>
+        </details>
+        <details>
+          <summary>필터 소재는 안전한가요?</summary>
+          <div class="a"><p>SGS 인증을 받은 소재로 만들고, 생산은 중국 OEM입니다. 인증서 원본이 필요하시면 성함과 연락처를 적어 <a href="mailto:hlabkor@naver.com">hlabkor@naver.com</a>으로 보내 주시면 전달해 드려요.</p></div>
+        </details>
+        <h3>구매 · A/S · 서류</h3>
+        <details>
+          <summary>A/S 기간과 비용은 어떻게 되나요?</summary>
+          <div class="a"><p>구매일로부터 <b>2년 무상 보증</b>입니다. 구매 후 1개월 안에는 원인을 따지지 않고 왕복 택배비와 부품 교체 비용을 오마주가 부담해 드려요. 그 이후 단순 막힘은 수리비 없이 왕복 택배비만 드시면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>세금계산서를 받을 수 있나요?</summary>
+          <div class="a"><p><b>기관·단체 직거래</b>는 전자세금계산서를 발행해 드립니다. <b>네이버 스마트스토어·쿠팡</b>에서 구매하신 건은 결제 증빙을 각 쇼핑몰에서 발급받으셔야 해요. 거래명세서는 오마주가 따로 만들어 드릴 수 있으니 알려 주세요.</p></div>
+        </details>
+        <details>
+          <summary>단체 주문은 어떻게 진행하나요?</summary>
+          <div class="a"><p><a href="https://pf.kakao.com/_fWvhs/chat">카카오 채널</a>이나 <a href="mailto:hlabkor@naver.com">메일</a>로 기관명·상품·수량·필요하신 날짜를 알려 주시면 견적서를 보내 드려요. 견적서·거래명세서·전자세금계산서·사업자등록증·통장사본까지 갖춰 드립니다. 단체·기관 담당 직통은 010-2573-2421입니다.</p></div>
+        </details>
     </div>
   </div>
 </section>
