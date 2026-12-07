@@ -35,11 +35,15 @@
   .wrap{width:100%;max-width:440px}
   header{text-align:center}
   img{max-width:100%;height:auto}
-  .logo{width:72%;max-width:300px;height:auto;display:block;margin:0 auto}
-  .tag{font-family:'Fredoka',sans-serif;font-weight:500;font-size:15px;letter-spacing:.06em;color:var(--ink);margin-top:4px}
+  .logo{width:68%;max-width:286px;height:auto;display:block;margin:0 auto}
+  .tag{font-family:'Fredoka',sans-serif;font-weight:500;font-size:15px;letter-spacing:.06em;color:var(--ink);margin-top:14px}
   .tag-ko{font-size:13px;color:var(--sub);margin-top:6px}
-  .rainbow{height:4px;width:64px;margin:18px auto 26px;border-radius:4px;
-           background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--lav),var(--pink))}
+  .seal{display:flex;align-items:center;justify-content:center;gap:14px;
+        width:100%;max-width:280px;margin:20px auto 28px}
+  .seal::before,.seal::after{content:"";flex:1;height:3px;border-radius:3px}
+  .seal::before{background:linear-gradient(90deg,transparent,var(--coral) 45%,var(--sun))}
+  .seal::after{background:linear-gradient(90deg,var(--sky),var(--lav) 55%,transparent)}
+  .seal span{font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--gold);white-space:nowrap}
   .links{display:flex;flex-direction:column;gap:12px}
   a.btn{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
         background:#fff;border-radius:18px;padding:14px 16px;
@@ -71,10 +75,10 @@
 <body>
 <div class="wrap">
   <header>
-    <img class="logo" src="/img/wordmark.png" width="640" height="219" fetchpriority="high" alt="homage 오마주">
+    <img class="logo" src="/img/wordmark_en.png" width="608" height="195" fetchpriority="high" alt="homage 오마주">
     <p class="tag">Draw your imagination in 3D</p>
     <p class="tag-ko">3D펜 만들기 · 체험 · 수업</p>
-    <div class="rainbow"></div>
+    <p class="seal"><span>오 마 주</span></p>
   </header>
 
   <nav class="links">
