@@ -1,107 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>homage · 오마주 링크</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오마주 HOMAGE — 3D펜 · PLA 필라멘트 · 미니가습기 필터</title>
+<meta name="description" content="오마주(HOMAGE) 공식 사이트. 3D펜 P67과 PLA 필라멘트 24색, 미니가습기 호환 필터를 직접 기획해 판매합니다. 학교·방과후·기관 단체 견적은 본사가 직접 도와드립니다.">
+<link rel="canonical" href="https://homagelab.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오마주 HOMAGE">
+<meta property="og:title" content="오마주 HOMAGE — 만드는 즐거움, 쓰는 편안함">
+<meta property="og:description" content="3D펜 P67 · PLA 필라멘트 24색 · 미니가습기 호환 필터. 학교·방과후·기관 단체 견적은 본사 직접.">
+<meta property="og:url" content="https://homagelab.kr/">
+<meta property="og:image" content="https://homagelab.kr/img/hero.webp">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#FBF5E7; --ink:#1E1B16; --sub:#7A705F; --gold:#9E7E40;
-    --coral:#FF8A7A; --sun:#FFC95C; --mint:#6FD6A0; --sky:#6CC3F5; --lav:#B49CF7; --pink:#F79AD0;
+/* 흰 바탕 + 민트·하늘 파스텔, 무지개는 로고에만 */
+:root{
+  --bg:#ffffff; --ink:#231F20; --mute:#6f6a66; --rule:#ece9e5;
+  --mint:#e9f7f2; --mint-ink:#16806f; --sky:#edf4ff; --sky-ink:#2f63c8; --peach:#fff4ea;
+  --card:#ffffff; --chip:#ffffff; --shadow:0 1px 2px rgba(35,31,32,.04),0 8px 24px rgba(35,31,32,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141414; --ink:#f2efeb; --mute:#a7a19b; --rule:#2c2a29;
+    --mint:#13261f; --mint-ink:#6fd6c0; --sky:#162033; --sky-ink:#93b4ff; --peach:#2a2018;
+    --card:#1c1b1b; --chip:#232121; --shadow:none; color-scheme:dark;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg)}
-  body{font-family:'Gowun Dodum',sans-serif;color:var(--ink);min-height:100vh;
-       display:flex;justify-content:center;padding:40px 18px 48px;
-       background:
-         radial-gradient(600px 300px at 10% -5%, #FFE3DD 0%, transparent 60%),
-         radial-gradient(500px 280px at 105% 10%, #DDF3FF 0%, transparent 60%),
-         radial-gradient(520px 300px at 50% 110%, #EFE6FF 0%, transparent 60%),
-         var(--bg);}
-  .wrap{width:100%;max-width:440px}
-  header{text-align:center}
-  .logo{width:78%;max-width:320px;display:block;margin:0 auto}
-  .tag{font-family:'Fredoka',sans-serif;font-weight:500;font-size:15px;letter-spacing:.06em;color:var(--ink);margin-top:4px}
-  .tag-ko{font-size:13px;color:var(--sub);margin-top:6px}
-  .rainbow{height:4px;width:64px;margin:18px auto 26px;border-radius:4px;
-           background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--lav),var(--pink))}
-  .links{display:flex;flex-direction:column;gap:12px}
-  a.btn{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
-        background:#fff;border-radius:18px;padding:14px 16px;
-        box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(120,95,40,.08);
-        border:1px solid rgba(158,126,64,.12);transition:transform .15s,box-shadow .15s}
-  a.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(120,95,40,.14)}
-  a.btn:active{transform:scale(.98)}
-  .ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center}
-  .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .tx{flex:1;min-width:0}
-  .en{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;letter-spacing:.01em}
-  .ko{font-size:12.5px;color:var(--sub);margin-top:2px}
-  .arr{color:#C9BBA0;font-family:'Fredoka';font-size:20px}
-  a.btn.main{background:linear-gradient(135deg,#fff 0%,#FFF8EC 100%);border:1.5px solid rgba(158,126,64,.35)}
-  a.btn.soon{opacity:.55;pointer-events:none}
-  .badge{font-family:'Fredoka';font-size:11px;font-weight:600;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-  .prod{display:flex;align-items:flex-start;gap:14px;background:#fff;border-radius:18px;padding:14px 16px;
-        box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(120,95,40,.08);border:1px solid rgba(158,126,64,.12)}
-  .prod.main{background:linear-gradient(135deg,#fff 0%,#FFF8EC 100%);border:1.5px solid rgba(158,126,64,.35)}
-  .shops{display:flex;gap:8px;margin-top:10px}
-  a.shop{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:600;padding:9px 0;border-radius:12px;transition:transform .15s}
-  a.shop:active{transform:scale(.97)}
-  a.shop.nv{background:#E8F8EE;color:#0F8A3C}
-  a.shop.cp{background:#FFF0E8;color:#C2410C}
-  footer{text-align:center;margin-top:30px;font-size:12px;color:var(--sub);line-height:1.7}
-  footer .en2{font-family:'Fredoka';letter-spacing:.08em;color:var(--gold);font-size:12px}
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--sky-ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(24px,4vw)}
+@media(max-width:600px){.wrap{padding:0 16px}}
+section{padding:clamp(56px,8vw,104px) 0}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:block;width:200px;flex:none}
+.logo img{width:100%;height:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:10px;padding:4px 8px}}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 15px "Fredoka","Noto Sans KR",sans-serif}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--mint-ink)}
+@media(max-width:720px){nav{display:none}.logo{width:150px}}
+
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(24px,4vw,48px);position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto auto;width:min(60vw,720px);height:min(60vw,640px);background:radial-gradient(closest-side,var(--mint),transparent 72%),radial-gradient(closest-side at 30% 70%,var(--sky),transparent 70%);z-index:-1;opacity:.9}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 13px "Fredoka",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink);margin:0 0 18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+h1{font:600 clamp(44px,6vw,76px)/1.02 "Fredoka",sans-serif;letter-spacing:-.015em;margin:0}
+h1 .soft{color:var(--mint-ink)}
+.kr{font-size:clamp(17px,1.8vw,20px);font-weight:500;margin:18px 0 0}
+.lede{color:var(--mute);margin:10px 0 0;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:transform .15s,background .15s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:690/377;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:var(--shadow);border:1px solid var(--rule);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;font-style:normal;flex:none}
+.chip.a{left:-14px;bottom:22px}.chip.a i{background:#2bb5a0}
+.chip.b{right:18px;top:-16px}.chip.b i{background:#f6a5c0}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.chip.a{left:12px;bottom:-16px}.chip.b{right:12px}}
+
+.promise{padding-top:36px}
+.promise ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.promise li{display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--rule)}
+.promise b{display:block;font-size:15px}
+.promise span{color:var(--mute);font-size:14px}
+.dot{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font:700 15px "Fredoka";color:var(--ink)}
+@media(max-width:760px){.promise ul{grid-template-columns:minmax(0,1fr)}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:32px}
+h2{font:600 clamp(30px,3.6vw,44px)/1.1 "Fredoka","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+.head p{margin:0;color:var(--mute)}
+
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prod{background:var(--card);border:1px solid var(--rule);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.prod .pic{aspect-ratio:4/3;overflow:hidden;background:var(--mint)}
+.prod:nth-child(2) .pic{background:#f4faff}
+#products{padding-top:clamp(40px,5vw,64px)}
+.prod:nth-child(3) .pic{background:var(--sky)}
+.prod .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.prod:nth-child(2) .pic img{object-fit:contain;padding:10px}
+.prod:hover .pic img{transform:scale(1.03)}
+.prod .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font:600 12px "Fredoka",sans-serif;letter-spacing:.12em;color:var(--mint-ink)}
+.prod h3{font:600 22px/1.25 "Fredoka","Noto Sans KR",sans-serif;margin:0}
+.prod ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.prod li{padding-left:16px;position:relative;margin:3px 0}
+.prod li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--mint-ink)}
+.swatches{display:flex;gap:6px;margin:2px 0}
+.swatches i{width:18px;height:18px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--rule)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.links a{flex:1 1 auto;text-align:center;font-size:14px;font-weight:700;padding:11px 14px;border-radius:99px;text-decoration:none;color:var(--ink);border:1.5px solid var(--rule);background:var(--bg)}
+.links a.n{border-color:#03c75a;color:#03a64b}
+.links a:hover{border-color:var(--ink)}
+@media(max-width:900px){.prods{grid-template-columns:minmax(0,1fr)}.prod{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.prod .pic{aspect-ratio:auto;min-height:100%}}
+@media(max-width:560px){.prod{display:flex}.prod .pic{aspect-ratio:16/10;min-height:0}}
+
+.edu{background:var(--mint)}
+.edu .tag{color:var(--mint-ink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border-radius:20px;padding:22px;counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font:600 14px "Fredoka";color:var(--mint-ink);letter-spacing:.08em;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px;font-size:16px}
+.steps p{margin:0;font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.edu-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.edu-info li{background:var(--card);border-radius:18px;padding:18px 20px}
+.edu-info b{display:block;font-size:15px;margin-bottom:3px}
+.edu-info span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.edu-info{grid-template-columns:minmax(0,1fr)}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.two h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.two .sub{color:var(--mute);margin:0 0 18px}
+.list{list-style:none;margin:0;padding:0}
+.list li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 4px;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.list li:last-child a{border-bottom:1px solid var(--rule)}
+.list b{display:block;font-size:16px}
+.list span{color:var(--mute);font-size:14px}
+.list em{font-style:normal;font-weight:700;font-size:14px;color:var(--mint-ink)}
+.list a:hover b{color:var(--mint-ink)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:var(--sky)}
+.contact .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact p{margin:8px 0 0;color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 20px;background:var(--card);border-radius:20px;padding:24px}
+dt{color:var(--mute);font-size:14px}
+dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:760px){.contact .box{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:40px 0 48px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 24px;align-items:flex-start}
+footer img{width:120px;opacity:.85}
+footer p{margin:3px 0}
+footer .biz{line-height:1.8}
+footer .biz b{color:var(--ink);font-weight:700}
+footer .note{margin-top:12px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="logo" src="img/wordmark.png" alt="homage 오마주">
-    <p class="tag">Draw your imagination in 3D</p>
-    <p class="tag-ko">3D펜 만들기 · 체험 · 수업</p>
-    <div class="rainbow"></div>
-  </header>
 
-  <nav class="links">
-    <div class="prod main">
-      <span class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24"><path d="M4 20l3-1 11-11-2-2L5 17z"/><path d="M14 6l2 2"/></svg></span>
-      <span class="tx"><div class="en">3D Pen P67 Set</div><div class="ko">오마주 3D펜 세트</div>
-        <div class="shops"><a class="shop nv" href="https://naver.me/x22UcmRs">네이버</a><a class="shop cp" href="https://link.coupang.com/a/iulPAxEdmm">쿠팡</a></div></span>
-    </div>
-    <div class="prod">
-      <span class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
-      <span class="tx"><div class="en">PLA Filament 24 Colors</div><div class="ko">PLA 필라멘트 24색 리필</div>
-        <div class="shops"><a class="shop nv" href="https://naver.me/F4WKdQ9p">네이버</a><a class="shop cp" href="https://link.coupang.com/a/iulWCCUnVA">쿠팡</a></div></span>
-    </div>
-    <a class="btn" href="https://pf.kakao.com/_fWvhs/chat">
-      <span class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
-      <span class="tx"><div class="en">For Schools &amp; Classes</div><div class="ko">학교·방과후 단체 구매 할인 문의</div></span>
-      <span class="arr">›</span>
-    </a>
-    <a class="btn" href="https://pf.kakao.com/_fWvhs/chat">
-      <span class="ic" style="background:var(--lav)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
-      <span class="tx"><div class="en">Talk to Us</div><div class="ko">카카오톡 문의 · 사용법 · A/S</div></span>
-      <span class="arr">›</span>
-    </a>
-    <a class="btn" href="https://blog.naver.com/hlabkor">
-      <span class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></span>
-      <span class="tx"><div class="en">How-to &amp; Tips</div><div class="ko">사용법·작품 아이디어 블로그</div></span>
-      <span class="arr">›</span>
-    </a>
-    <a class="btn soon" href="#">
-      <span class="ic" style="background:linear-gradient(135deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--lav))"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
-      <span class="tx"><div class="en">Season Templates <span class="badge">SOON</span></div><div class="ko">시즌 도안 무료 공유 · 곧 공개</div></span>
-      <span class="arr">›</span>
-    </a>
-  </nav>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#top" aria-label="homage 오마주"><img src="img/logo.png" alt="homage 오마주" width="720" height="102"></a>
+    <nav aria-label="메뉴"><ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#school">For Schools</a></li>
+      <li><a href="#help">Help</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
 
-  <footer>
-    <div class="en2">HOMAGE · KOREA</div>
-    오마주 고객지원 070-7882-9000
-  </footer>
-</div>
+<main>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Official HOMAGE</p>
+      <h1>Make it.<br>Use it.<br><span class="soft">Love it.</span></h1>
+      <p class="kr">만드는 즐거움, 쓰는 편안함 — 오마주</p>
+      <p class="lede">3D펜과 필라멘트, 미니가습기 필터를 직접 기획해 판매해요. 구매는 네이버 스마트스토어와 쿠팡에서, 상담과 A/S는 카카오 채널에서 도와드려요.</p>
+      <div class="cta">
+        <a class="btn p" href="#products">상품 보기</a>
+        <a class="btn" href="#school">단체 견적</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="img/hero.webp" alt="민트색 오마주 P67 3D펜으로 노란 필라멘트를 그리는 손" width="690" height="377">
+      <span class="chip b"><i></i>4 Pastel Colors</span>
+      <span class="chip a"><i></i>2년 무상 보증</span>
+    </div>
+  </div>
+  <div class="wrap promise">
+    <ul>
+      <li><span class="dot" style="background:var(--mint)">M</span><div><b>Make — 만드는 즐거움</b><span>3D펜과 PLA 24색으로 평면에서 입체까지</span></div></li>
+      <li><span class="dot" style="background:var(--sky)">U</span><div><b>Use — 쓰는 편안함</b><span>매일 쓰는 가습기 필터를 맞는 길이로</span></div></li>
+      <li><span class="dot" style="background:var(--peach)">C</span><div><b>Care — 본사 직접 관리</b><span>상담·A/S·단체 견적을 본사가 직접</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="tag">PRODUCTS</p><h2>Our Products</h2></div>
+      <p>상품을 누르면 스토어 상품 페이지로 바로 이동해요.</p>
+    </div>
+    <div class="prods">
+      <article class="prod">
+        <div class="pic"><img src="img/pens.webp" alt="핑크·민트·옐로우 오마주 P67 3D펜" width="860" height="540" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">3D PEN</span>
+          <h3>오마주 3D펜 P67</h3>
+          <div class="swatches" aria-label="퍼플·옐로우·민트·핑크"><i style="background:#b9a2e8"></i><i style="background:#f3e37a"></i><i style="background:#7fd8c8"></i><i style="background:#f6b6c8"></i></div>
+          <ul>
+            <li>PLA 1.75mm 전용, 버튼 한 번으로 출력·정지</li>
+            <li>PLA 3색 체험용 포함, 2년 무상 보증</li>
+            <li>만 14세 이상 · 5V 2A 이상 어댑터 필수(별도)</li>
+          </ul>
+          <div class="links"><a class="n" href="https://naver.me/x22UcmRs">네이버 스토어</a><a href="https://link.coupang.com/a/iulPAxEdmm">쿠팡</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="pic"><img src="img/pla.webp" alt="원형으로 놓인 PLA 필라멘트 24색" width="440" height="400" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">PLA FILAMENT</span>
+          <h3>PLA 필라멘트 24색</h3>
+          <ul>
+            <li>색마다 10m × 24색, 모두 240m</li>
+            <li>일반 15색 · 형광 2색 · 투명 7색, 색깔별 포장</li>
+            <li>1.75mm PLA 3D펜이면 다른 브랜드도 사용 가능</li>
+          </ul>
+          <div class="links"><a class="n" href="https://naver.me/F4WKdQ9p">네이버 스토어</a><a href="https://link.coupang.com/a/iulWCCUnVA">쿠팡</a></div>
+        </div>
+      </article>
+      <article class="prod">
+        <div class="pic"><img src="img/filter.webp" alt="흰색 미니가습기 호환 필터 여러 개" width="920" height="400" loading="lazy"></div>
+        <div class="body">
+          <span class="tag">HUMIDIFIER FILTER</span>
+          <h3>미니가습기 호환 필터</h3>
+          <ul>
+            <li>지름 8mm, 길이 150 · 165 · 168 · 200mm</li>
+            <li>특정 제품 전용이 아닌 미니가습기 호환형</li>
+            <li>맞는 길이를 모르면 사진을 보내 주세요</li>
+          </ul>
+          <div class="links"><a class="n" href="https://smartstore.naver.com/">스마트스토어</a><a href="https://pf.kakao.com/_fWvhs/chat">길이 상담</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="edu" id="school">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="tag">FOR SCHOOLS &amp; GROUPS</p><h2>단체 주문은 본사가 직접</h2></div>
+      <p>학교·방과후·기관 수업용 수량에 맞춰 견적을 드려요.</p>
+    </div>
+    <ol class="steps">
+      <li><b>문의 남기기</b><p>카카오 채널이나 메일로 기관명·상품·수량·필요한 날짜를 알려 주세요.</p></li>
+      <li><b>견적 받기</b><p>수량에 맞춘 견적서와 거래명세서를 보내 드려요.</p></li>
+      <li><b>결제·배송</b><p>계좌이체나 결제 링크로 결제하시면 날짜에 맞춰 보내 드려요.</p></li>
+      <li><b>수업 뒤 A/S</b><p>여러 대를 쓰는 수업도 2년 보증 기준으로 점검해 드려요.</p></li>
+    </ol>
+    <ul class="edu-info">
+      <li><b>서류를 갖춰 드립니다</b><span>견적서 · 거래명세서 · 전자세금계산서 · 사업자등록증 · 통장사본</span></li>
+      <li><b>납품 경험</b><span>농협 기념품, 학교·방과후 수업, 기관 단체 주문</span></li>
+      <li><b>담당 직통</b><span>MD 010-2573-2421 · hlabkor@naver.com</span></li>
+    </ul>
+    <div class="cta"><a class="btn p" href="https://pf.kakao.com/_fWvhs/chat">단체 견적 문의</a><a class="btn" href="mailto:hlabkor@naver.com">hlabkor@naver.com</a></div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap two">
+    <div>
+      <p class="tag">HELP</p>
+      <h2>처음 쓰실 때, 문제가 생겼을 때</h2>
+      <p class="sub">아래 안내를 먼저 봐 주세요.</p>
+      <ul class="list">
+        <li><a href="https://blog.naver.com/hlabkor/222868166650"><div><b>3D펜 자가진단</b><span>표시등과 증상으로 원인을 찾아요</span></div><em>보기 →</em></a></li>
+        <li><a href="https://blog.naver.com/hlabkor/223857546416"><div><b>고장 없이 오래 쓰는 법</b><span>사용 후 필라멘트 빼기, 전원 분리</span></div><em>보기 →</em></a></li>
+        <li><a href="https://pf.kakao.com/_fWvhs/chat"><div><b>A/S 신청</b><span>증상 사진이나 영상을 카카오 채널로 보내 주세요</span></div><em>신청 →</em></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="tag">IDEAS</p>
+      <h2>만들기 아이디어</h2>
+      <p class="sub">도안과 수업 이야기를 블로그와 인스타그램에 올려요.</p>
+      <ul class="list">
+        <li><a href="https://blog.naver.com/hlabkor"><div><b>오마주 블로그</b><span>사용법 · 도안 · 수업 이야기</span></div><em>보기 →</em></a></li>
+        <li><a href="https://www.instagram.com/homage.korea/"><div><b>Instagram</b><span>@homage.korea</span></div><em>보기 →</em></a></li>
+        <li><a href="links/"><div><b>오마주 링크 모음</b><span>판매처·문의를 한 화면에</span></div><em>보기 →</em></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap box">
+    <div>
+      <p class="tag">CONTACT</p>
+      <h2>무엇이든 물어보세요</h2>
+      <p>평일 10:00~16:00(점심 12:00~13:00)에 답해 드려요. 카카오 채널이 가장 빨라요.</p>
+      <div class="cta"><a class="btn p" href="https://pf.kakao.com/_fWvhs/chat">카카오 채널 열기</a></div>
+    </div>
+    <dl>
+      <dt>카카오 채널</dt><dd>오마주 고객지원</dd>
+      <dt>대표번호</dt><dd>070-7882-9000</dd>
+      <dt>단체·기관</dt><dd>MD 010-2573-2421</dd>
+      <dt>메일</dt><dd>hlabkor@naver.com</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div class="biz">
+      <p><b>오마주 (HOMAGE)</b></p>
+      <p>대표자 박종근 · 사업자등록번호 503-24-32098</p>
+      <p>통신판매업 신고번호 제2022-대구북구-1461호</p>
+      <p>대구광역시 북구 노원로 169, 3층 308호 (노원동3가, 한국안광학산업진흥원)</p>
+      <p>대표번호 070-7882-9000 · 이메일 hlabkor@naver.com</p>
+      <p class="note">이 사이트에서는 결제하지 않습니다. 구매는 네이버 스마트스토어·쿠팡에서 해 주세요.</p>
+    </div>
+    <img src="img/logo.png" alt="" width="720" height="102">
+  </div>
+</footer>
 </body>
 </html>
