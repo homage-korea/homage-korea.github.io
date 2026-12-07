@@ -40,13 +40,6 @@
   --card:#ffffff; --chip:#ffffff; --shadow:0 1px 2px rgba(35,31,32,.04),0 8px 24px rgba(35,31,32,.06);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#141414; --ink:#f2efeb; --mute:#a7a19b; --rule:#2c2a29;
-    --mint:#13261f; --mint-ink:#6fd6c0; --sky:#162033; --sky-ink:#93b4ff; --peach:#2a2018;
-    --card:#1c1b1b; --chip:#232121; --shadow:none; color-scheme:dark;
-  }
-}
 *{box-sizing:border-box;min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{scroll-behavior:smooth}
@@ -59,13 +52,13 @@ section{padding:clamp(56px,8vw,104px) 0}
 
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{display:block;width:200px;flex:none}
+.logo{display:block;width:96px;flex:none;transition:transform .15s}
+.logo:hover{transform:scale(1.04)}
 .logo img{width:100%;height:auto}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:10px;padding:4px 8px}}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 15px "Fredoka","Noto Sans KR",sans-serif}
 nav a{color:var(--ink);text-decoration:none}
 nav a:hover{color:var(--mint-ink)}
-@media(max-width:720px){nav{display:none}.logo{width:150px}}
+@media(max-width:720px){nav{display:none}.logo{width:76px}}
 
 .hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(24px,4vw,48px);position:relative}
 .hero::before{content:"";position:absolute;inset:0 0 auto auto;width:min(60vw,720px);height:min(60vw,640px);background:radial-gradient(closest-side,var(--mint),transparent 72%),radial-gradient(closest-side at 30% 70%,var(--sky),transparent 70%);z-index:-1;opacity:.9}
@@ -171,7 +164,6 @@ h2{font:600 clamp(30px,3.6vw,44px)/1.1 "Fredoka","Noto Sans KR",sans-serif;margi
 .qa h3{font:600 13px "Fredoka",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b4621f;margin:22px 0 10px}
 .qa h3:first-child{margin-top:0}
 @media(max-width:860px){.faq .grid2{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .faq .tag,:root:not([data-theme="light"]) .qa h3{color:#e0a86a}}
 
 .contact{background:var(--sky)}
 .contact .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
@@ -397,7 +389,7 @@ footer .note{margin-top:12px}
 
 <header>
   <div class="wrap top">
-    <a class="logo" href="#top" aria-label="homage 오마주"><img src="img/logo.png" alt="homage 오마주" width="720" height="102"></a>
+    <a class="logo" href="#top" aria-label="오마주 HOMAGE 홈"><img src="img/mark.png" alt="오마주 HOMAGE" width="258" height="102"></a>
     <nav aria-label="메뉴"><ul>
       <li><a href="#products">Products</a></li>
       <li><a href="#school">For Schools</a></li>
