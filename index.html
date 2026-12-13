@@ -176,7 +176,7 @@ footer img{width:160px;opacity:.8}
 .figbox{position:relative;border:1px solid var(--rule);border-radius:var(--r);padding:12px;background:#fff}
 .figbox [data-hairline]{width:100%}
 .figbox .read{position:absolute;top:16px;right:20px;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
-.figbox .hint{position:absolute;left:20px;bottom:14px;font-size:12px;color:var(--mute)}
+.hint{margin:12px 4px 0;font-size:13px;color:var(--mute);text-align:center}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -245,14 +245,14 @@ footer img{width:160px;opacity:.8}
     <div class="rv">
       <p class="tag">FROM LINE TO SOLID</p>
       <h2>한 줄의 선이<br>집이 되기까지</h2>
-      <p class="sub">3D펜은 선을 한 겹씩 쌓아 입체를 만들어요. 바닥을 그리고, 벽을 한 층씩 올리고, 마지막에 지붕을 얹으면 손바닥만 한 집이 완성돼요.</p>
+      <p class="sub">펜 끝에서 녹아 나온 필라멘트가 선이 되고, 선이 모여 면이 되고, 면이 한 겹씩 쌓여 입체가 돼요. 마지막에 지붕을 얹으면 손바닥만 한 집이 완성돼요.</p>
       <div class="cta" style="justify-content:flex-start"><a class="btn p" href="guide/p67/">사용법 보기</a></div>
     </div>
-    <div class="figbox rv">
+    <div class="rv"><div class="figbox">
       <div id="hl-stage" data-hairline-theme="light"></div>
-      <span class="read" id="hl-read" aria-hidden="true">rest</span>
-      <span class="hint">손가락이나 마우스로 층을 열어 보세요</span>
+      <span class="read" id="hl-read" aria-hidden="true">그리는 중</span>
     </div>
+    <p class="hint">왼쪽에서 오른쪽으로 밀면 선 → 면 → 벽 → 지붕 순서로 만들어져요</p></div>
   </div>
 </section>
 
@@ -455,13 +455,13 @@ footer img{width:160px;opacity:.8}
 <script>
 /* Hairline(MIT, Lucas Marques) 선 그림을 이 페이지에 올리는 작은 받침. 화면에 보일 때만 스스로 한 바퀴 돌고, 손이 닿으면 손을 따른다. */
 window.hairline=function(f){var st=document.getElementById('hl-stage');if(!st)return;HL.inject(document);
-st.setAttribute('data-hairline',f.name);st.setAttribute('role','img');st.setAttribute('aria-label','3D펜으로 한 층씩 쌓아 만든 작은 집 선 그림');
+st.setAttribute('data-hairline',f.name);st.setAttribute('role','img');st.setAttribute('aria-label','3D펜 끝에서 나온 필라멘트가 선, 면, 벽, 지붕이 되어 작은 집이 완성되는 선 그림');
 var svg=HL.mk('svg',{viewBox:'0 0 400 320','aria-hidden':'true'},st),out=document.getElementById('hl-read');
-var NM={base:'바닥',L1:'1층',L2:'2층',L3:'3층',L4:'4층',roof:'지붕',rest:'완성'};
-var read={set textContent(v){out.textContent=NM[v]||v}};f.mount({stage:st,svg:svg,read:read},f.range[1]);
+var NM={line:'선',face:'면',roof:'지붕',done:'완성',rest:'그리는 중'};
+var read={set textContent(v){out.textContent=NM[v]||(/^wall/.test(v)?'벽 '+v.split(' ')[1]+'층':v)}};f.mount({stage:st,svg:svg,read:read},f.range[1]);
 var t=null;if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=HL.tour(st,f.tour||HL.LAP,function(){})}else if(!e.isIntersecting&&t){t.stop();t=null}})},{threshold:.4}).observe(st)}};
 </script>
-<script type="module" src="hl/layers.js"></script>
+<script type="module" src="hl/extrude.js"></script>
 <script>
 document.documentElement.classList.add('js');
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
