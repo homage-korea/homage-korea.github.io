@@ -14,7 +14,7 @@ CSSV = S["updated"].replace("-", "")
 esc = html.escape
 
 NAV = [("/products/", "Products", "상품"), ("/school/", "For Schools", "단체·기관"),
-       ("/support/", "Support", "고객지원"), ("/news/", "News", "소식")]
+       ("/support/", "Support", "고객지원"), ("/dosan/", "Free Templates", "무료 도안"), ("/news/", "News", "소식")]
 
 # ── 공통 조각 ──────────────────────────────────────────────
 def head(path, title, desc, og_title=None, extra=""):
@@ -563,7 +563,8 @@ def build_sitemap():
     d = S["updated"]
     urls = [("/", "weekly", "1.0", True), ("/products/", "monthly", "0.9", False), ("/school/", "monthly", "0.9", False),
             ("/support/", "monthly", "0.8", False), ("/news/", "weekly", "0.7", False),
-            ("/guide/p67/", "monthly", "0.8", False), ("/links/", "monthly", "0.5", False)]
+            ("/guide/p67/", "monthly", "0.8", False), ("/links/", "monthly", "0.5", False),
+            ("/dosan/", "weekly", "0.8", False)] + [("/dosan/%s/" % x["slug"], "monthly", "0.7", False) for x in S.get("dosan", [])]
     imgs = """    <image:image><image:loc>https://homagelab.kr/img/hero.webp</image:loc><image:title>오마주 P67 3D펜</image:title></image:image>
     <image:image><image:loc>https://homagelab.kr/img/pens.webp</image:loc><image:title>오마주 3D펜 P67 파스텔 4색</image:title></image:image>
     <image:image><image:loc>https://homagelab.kr/img/pla.webp</image:loc><image:title>오마주 PLA 필라멘트 24색</image:title></image:image>
@@ -574,5 +575,84 @@ def build_sitemap():
         body += f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{d}</lastmod>\n    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>\n" + (imgs if im else "") + "  </url>\n"
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + body + "</urlset>\n")
 
+DOSAN_CSS = """<style>
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.dcard{display:block;background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;color:inherit;text-decoration:none}
+.dcard img{width:100%;display:block;aspect-ratio:600/408;object-fit:cover;background:#f6f6f2}
+.dcard .dm{padding:14px 16px}.dcard .dn{font-size:12px;color:#219050;font-weight:700}
+.dcard b{display:block;font-size:17px;margin:4px 0}.dcard span{font-size:13px;color:#777}
+.dview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.dview img{width:100%;border:1px solid #eee;border-radius:14px;background:#fff}
+.dmeta{list-style:none;padding:0;margin:0 0 18px}.dmeta li{padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
+.dmeta li b{display:inline-block;width:84px;color:#555}
+.dsteps{padding-left:20px;line-height:1.8}.dnote{font-size:13px;color:#777;margin-top:14px}
+.dwarn{color:#c8323c;font-size:14px}
+@media(max-width:760px){.dview{grid-template-columns:1fr}}
+</style>
+"""
+
+def dosan_pdf(x):
+    return f"/dosan/{x['slug']}/omaju-3dpen-dosan-{x['slug']}.pdf"
+
+def build_dosan():
+    items = sorted(S.get("dosan", []), key=lambda x: x["no"], reverse=True)
+    path = "/dosan/"
+    ld = ldjson({"@context": "https://schema.org", "@graph": page_ld(path, "3D펜 무료 도안 — 오마주 HOMAGE", [
+        {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": SITE + f"/dosan/{x['slug']}/", "name": f"3D펜 도안 {x['title']}"}
+            for i, x in enumerate(items)]}])})
+    out = head(path, "3D펜 도안 무료 다운로드 — 시즌·입체 도안 PDF | 오마주 HOMAGE",
+               "오마주가 직접 그린 3D펜 도안을 A4 실제 크기 PDF로 무료로 나눠요. 크리스마스·겨울·입체 도안을 매주 새로 올려요.",
+               None, ld + DOSAN_CSS)
+    out += header(path)
+    out += phead("FREE TEMPLATES", "3D펜 무료 도안",
+                 "오마주가 직접 그린 도안을 A4 실제 크기 PDF로 나눠요. 집·교실에서 무료로 쓰세요.", "무료 도안")
+    cards = "\n".join(f"""  <a class="dcard rv" href="/dosan/{x['slug']}/">
+    <img src="/dosan/{x['slug']}/thumb.webp" alt="3D펜 도안 {esc(x['title'])}" loading="lazy" width="600" height="408">
+    <div class="dm"><div class="dn">No.{x['no']} · {esc(x['season'])}</div><b>{esc(x['title'])}</b><span>{esc(x['sub'])} · {esc(x['level'])} · {esc(x['minutes'])}</span></div>
+  </a>""" for x in items)
+    out += f"""<section class="blk" style="padding-top:0"><div class="wrap">
+<div class="dgrid">
+{cards}
+</div>
+<p class="dnote">도안은 개인·가정·수업에서 무료로 쓸 수 있어요. 다른 곳에 다시 올리거나 판매하는 것은 안 돼요. 새 도안은 매주 올라와요.</p>
+</div></section>
+"""
+    out += closing() + FOOTER + REVEAL + "</body>\n</html>\n"
+    write("dosan/index.html", out)
+    for x in items:
+        p = f"/dosan/{x['slug']}/"
+        pdf = dosan_pdf(x)
+        how = {"@type": "HowTo", "name": f"3D펜 도안 {x['title']} 만들기", "totalTime": "PT30M",
+               "image": SITE + p + "preview.webp",
+               "step": [{"@type": "HowToStep", "position": i + 1, "text": st} for i, st in enumerate(x["steps"])],
+               "tool": [{"@type": "HowToTool", "name": "3D펜(PLA 1.75mm)"}]}
+        ldp = ldjson({"@context": "https://schema.org", "@graph": page_ld(p, f"3D펜 도안 {x['title']} — 오마주 HOMAGE", [how])})
+        out = head(p, f"3D펜 도안 {x['title']} — {x['sub']} 무료 PDF | 오마주 HOMAGE", x["desc"], None, ldp + DOSAN_CSS)
+        out += header("/dosan/")
+        out += phead(f"FREE TEMPLATE No.{x['no']}", f"3D펜 도안 · {esc(x['title'])}", esc(x["desc"]), "무료 도안")
+        steps = "".join(f"<li>{esc(st)}</li>" for st in x["steps"])
+        out += f"""<section class="blk" style="padding-top:0"><div class="wrap">
+<div class="dview">
+  <a href="{pdf}" class="rv"><img src="{p}preview.webp" alt="3D펜 도안 {esc(x['title'])} 미리보기" width="1000" height="1414"></a>
+  <div class="rv">
+    <ul class="dmeta">
+      <li><b>난이도</b>{esc(x['level'])}</li><li><b>걸리는 시간</b>{esc(x['minutes'])}</li>
+      <li><b>추천 색</b>{esc(x['colors'])}</li><li><b>종이</b>A4 · 배율 100%로 인쇄</li>
+    </ul>
+    <a class="btn" href="{pdf}" download data-dosan="{x['no']}">무료 PDF 내려받기</a>
+    <h3 style="margin-top:26px">이렇게 만들어요</h3>
+    <ol class="dsteps">{steps}</ol>
+    <p class="dwarn">노즐이 뜨거워요. 만 14세 미만은 보호자와 함께 사용하세요.</p>
+    <p class="dnote">이 도안은 오마주 P67 3D펜과 PLA 1.75mm 필라멘트로 그렸어요. 투명지가 없으면 <a href="/guide/p67/">P67 안내 페이지</a>의 팁을 보세요.</p>
+    <p class="dnote">개인·가정·수업 무료 사용 · 재배포·판매 금지 · © 오마주</p>
+    <p style="margin-top:18px"><a class="btn" href="/products/">P67 3D펜 · PLA 24색 보기</a> <a href="/dosan/" style="margin-left:10px">다른 도안 보기 →</a></p>
+  </div>
+</div>
+</div></section>
+"""
+        out += closing() + FOOTER + REVEAL + "</body>\n</html>\n"
+        write(f"dosan/{x['slug']}/index.html", out)
+
 if __name__ == "__main__":
-    build_home(); build_products(); build_school(); build_support(); build_news(); build_sitemap()
+    build_home(); build_products(); build_school(); build_support(); build_news(); build_dosan(); build_sitemap()
