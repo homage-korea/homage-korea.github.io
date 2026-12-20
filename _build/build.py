@@ -594,7 +594,8 @@ DOSAN_CSS = """<style>
 .dfin{margin:0 0 22px;background:#faf8f2;border-radius:16px;padding:10px}
 .dfin img{border:0;background:transparent}
 .dfin p{text-align:center;font-size:14px;color:#555;margin:6px 0 4px}
-@media(max-width:760px){.dview{grid-template-columns:1fr}}
+.dbtns.m{display:none}
+@media(max-width:760px){.dview{grid-template-columns:1fr}.dbtns.m{display:flex;margin:0 0 18px}.dbtns.d,.dhint.d{display:none}}
 </style>
 """
 
@@ -643,17 +644,17 @@ def build_dosan():
         steps = "".join(f"<li>{esc(st)}</li>" for st in x["steps"])
         out += f"""<section class="blk" style="padding-top:0"><div class="wrap">
 <div class="dview">
-  <div>{fin}<a href="{img}" class="rv"><img src="{p}preview.webp" alt="3D펜 도안 {esc(x['title'])} 미리보기" width="1000" height="1414"></a></div>
+  <div>{fin}<div class="dbtns m"><a class="dbtn pdf" href="{pdf}" download data-dosan="{x['no']}" data-kind="pdf">⬇ 인쇄용 PDF 내려받기</a><a class="dbtn img" href="{img}" download data-dosan="{x['no']}" data-kind="img">🖼 이미지로 저장 (갤러리·공유용)</a><p class="dhint">아이폰에서 이미지가 새 창으로 열리면 그림을 길게 눌러 「사진에 저장」을 고르세요.</p></div><a href="{img}" class="rv"><img src="{p}preview.webp" alt="3D펜 도안 {esc(x['title'])} 미리보기" width="1000" height="1414"></a></div>
   <div class="rv">
     <ul class="dmeta">
       <li><b>난이도</b>{esc(x['level'])}</li><li><b>걸리는 시간</b>{esc(x['minutes'])}</li>
       <li><b>추천 색</b>{esc(x['colors'])}</li><li><b>종이</b>A4 · 배율 100%로 인쇄</li>
     </ul>
-    <div class="dbtns">
+    <div class="dbtns d">
       <a class="dbtn pdf" href="{pdf}" download data-dosan="{x['no']}" data-kind="pdf">⬇ 인쇄용 PDF 내려받기</a>
       <a class="dbtn img" href="{img}" download data-dosan="{x['no']}" data-kind="img">🖼 이미지로 저장 (휴대폰 갤러리·공유용)</a>
     </div>
-    <p class="dhint">아이폰에서 이미지가 새 창으로 열리면 그림을 길게 눌러 「사진에 저장」을 고르세요.</p>
+    <p class="dhint d">아이폰에서 이미지가 새 창으로 열리면 그림을 길게 눌러 「사진에 저장」을 고르세요.</p>
     <h3 style="margin-top:26px">이렇게 만들어요</h3>
     <ol class="dsteps">{steps}</ol>
     <p class="dwarn">노즐이 뜨거워요. 만 14세 미만은 보호자와 함께 사용하세요.</p>
