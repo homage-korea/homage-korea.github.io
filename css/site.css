@@ -270,3 +270,20 @@ h1 .flow{background:linear-gradient(90deg,var(--s1,#7c6cf0),var(--s2,#2f9ee8),va
   .ticker{margin-top:48px}
 }
 @media (prefers-reduced-motion:reduce){.tk,.snow,.float,h1 .flow,.live .dot{animation:none}}
+
+/* 2026-12-21 모바일 보완: 메뉴 넘침·상단 띠 버튼·인스타 카드 잘림 */
+.notice span{flex:1;min-width:0}
+.notice a{flex:0 0 auto}
+.mnav li{flex:0 0 auto}
+.ig{height:650px}
+@media (max-width:860px){
+  .mnav .wrap{position:relative}
+  .mnav .wrap::after{content:"";position:absolute;right:0;top:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),#fff)}
+  .mnav ul{gap:6px;padding:8px 24px 8px 0}
+  .mnav a{padding:6px 12px;font-size:13.5px}
+  .ig{height:calc(84vw * 1.25 + 250px)}
+}
+@media (max-width:420px){
+  .notice .wrap{font-size:12.5px;gap:8px}
+  .notice a{padding:4px 8px;font-size:12px}
+}
