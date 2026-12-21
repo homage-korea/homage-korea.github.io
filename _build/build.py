@@ -195,7 +195,7 @@ PRODUCTS = f"""<div class="prods">
     </div>
   </article>
   <article class="prod rv" id="pla">
-    <div class="pic"><img src="/img/pla.webp" alt="무지개 순서로 놓인 오마주 PLA 필라멘트 24색" width="1032" height="648" loading="lazy"></div>
+    <div class="pic"><img src="/img/pla.webp?v=2" alt="무지개 순서로 놓인 오마주 PLA 필라멘트 24색" width="1032" height="628" loading="lazy"></div>
     <div class="body">
       <span class="ptag">PLA FILAMENT</span>
       <h3>PLA 필라멘트 24색</h3>
@@ -395,7 +395,7 @@ def build_home():
     <div class="shead rv"><p class="tag">EXPLORE</p><h2>필요한 곳으로<br>바로 가세요</h2></div>
     <div class="doors">
       <a class="door rv" href="/products/"><div class="pic"><img src="/img/pens.webp?v=2" alt="오마주 P67 3D펜 4색" width="1200" height="900" loading="lazy"></div><div class="body"><p class="tag">PRODUCTS</p><h3>상품 보기</h3><p>3D펜 P67 · PLA 필라멘트 24색 · 미니가습기 호환 필터</p><span class="go">상품으로</span></div></a>
-      <a class="door rv" href="/school/"><div class="pic"><img src="/img/pla.webp" alt="오마주 PLA 필라멘트 24색" width="1032" height="648" loading="lazy"></div><div class="body"><p class="tag">FOR SCHOOLS</p><h3>단체·기관 주문</h3><p>학교 · 방과후 · 기관 수업용 수량 견적과 서류</p><span class="go">견적 안내로</span></div></a>
+      <a class="door rv" href="/school/"><div class="pic"><img src="/img/pla.webp?v=2" alt="오마주 PLA 필라멘트 24색" width="1032" height="628" loading="lazy"></div><div class="body"><p class="tag">FOR SCHOOLS</p><h3>단체·기관 주문</h3><p>학교 · 방과후 · 기관 수업용 수량 견적과 서류</p><span class="go">견적 안내로</span></div></a>
       <a class="door rv" href="/support/"><div class="pic mk"><b>Help&nbsp;&amp;&nbsp;FAQ</b></div><div class="body"><p class="tag">SUPPORT</p><h3>고객지원</h3><p>사용·자가진단 안내 · A/S 신청 · 자주 묻는 질문</p><span class="go">고객지원으로</span></div></a>
     </div>
   </div>
