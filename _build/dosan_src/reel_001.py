@@ -74,19 +74,41 @@ def fill_path(P, step=13):
         out.append((a,y)); out.append((b,y+step*0.5)); y+=step; k+=1
     return out
 
-def draw_fill(c, P, frac, col):
+SLOT_HW = 1.6   # 틈 반폭(mm) — 도안 make_001.py 와 같음. 이 칸은 펜으로 채우지 않는다(끼우는 자리)
+
+def slot_rect(P, slot):
+    """A(top): 위에서 0~60mm, B(bottom): 아래 60~120mm 가운데 틈. 화면 좌표 (x, y, w, h)."""
+    y0, y1 = (0, 60) if slot == "top" else (60, 120)
+    return (P[0][0] - SLOT_HW*S, P[0][1] + y0*S, 2*SLOT_HW*S, (y1 - y0)*S)
+
+def clip_without_slot(c, shape, P, slot):
+    """shape(c) 로 만든 경로에서 틈 칸만 빼고 clip."""
+    shape(c); c.rectangle(*slot_rect(P, slot))
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.clip(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+
+def draw_fill(c, P, frac, col, slot):
     if frac<=0: return None
     FP=fill_path(P)
     ytr = P[0][1] + 100*S
-    c.save(); c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.close_path(); c.clip()
+    c.save()
+    clip_without_slot(c, lambda c: (c.move_to(*P[0]), [c.line_to(*p) for p in P[1:]], c.close_path()), P, slot)
     c.rectangle(0, 0, W, ytr); c.clip()
     tip=partial(c, [p for p in FP if p[1] <= ytr+6] or FP, frac); filament(c, col, 12)
     c.restore()
     if frac >= 1:
-        c.save(); c.rectangle(P[0][0]-7*S, ytr, 14*S, 20*S); c.clip()
+        c.save()
+        clip_without_slot(c, lambda c: c.rectangle(P[0][0]-7*S, ytr, 14*S, 20*S), P, slot)
         TP = fill_path([(P[0][0]-7*S, ytr), (P[0][0]+7*S, ytr+20*S)], 11)
         partial(c, TP, 1); filament(c, (0.8, 0.62, 0.45), 11); c.restore()
     return tip
+
+def slot_mark(c, P, slot):
+    """틈 칸: 연분홍 바탕 + 빨간 점선(도안과 같은 표시) — 채우기 뒤에도 비어 보이게 맨 위에 그림."""
+    x, y, w, h = slot_rect(P, slot)
+    c.set_source_rgba(1, 0.9, 0.9, 1); c.rectangle(x, y, w, h); c.fill()
+    c.set_source_rgb(0.86, 0.2, 0.25); c.set_line_width(2.5); c.set_dash([8, 6])
+    for dx in (0, w): c.move_to(x + dx, y); c.line_to(x + dx, y + h); c.stroke()
+    c.set_dash([])
 
 def guide(c, P):
     c.set_source_rgb(0.75, 0.75, 0.8); c.set_line_width(2.5); c.set_dash([10, 8])
@@ -116,7 +138,10 @@ def frame(t):
         text(c, "끼워서 세우는 입체 도안 · 약 30분", W/2, 1060, 40, (0.45,0.45,0.52), False, alpha=a)
     elif t < 13.5:
         text(c, "No.001 크리스마스 트리", W/2, 250, 60)
-        text(c, "도안 위에 투명 파일을 올리고 따라 그려요", W/2, 330, 38, (0.45,0.45,0.52), False)
+        if 5.2 <= t < 9.0:
+            text(c, "빨간 칸(틈)은 비워 두고 채워요", W/2, 330, 38, (0.86,0.2,0.25))
+        else:
+            text(c, "도안 위에 투명 파일을 올리고 따라 그려요", W/2, 330, 38, (0.45,0.45,0.52), False)
         cardA = ease((t-1.6)/0.5)
         card(c, 60, 420, 960, 1180, cardA)
         PAp, PBp = pts(PA, "top"), pts(PB, "bottom")
@@ -131,7 +156,7 @@ def frame(t):
             ga = ease((t-5.4)/1.7); gb = ease((t-7.1)/1.7)
             LG = (0.55, 0.86, 0.62)
             tip = None
-            t1 = draw_fill(c, PAp, ga, LG); t2 = draw_fill(c, PBp, gb, LG)
+            t1 = draw_fill(c, PAp, ga, LG, "top"); t2 = draw_fill(c, PBp, gb, LG, "bottom")
             if fa > 0: tip = partial(c, PAp, fa); filament(c, GREEN)
             if fb > 0: tip = partial(c, PBp, fb); filament(c, GREEN)
             if 0 < ga < 1: tip = t1
@@ -141,6 +166,8 @@ def frame(t):
                 if f >= 1:
                     c.move_to(top[0]-7*S, top[1]+100*S); c.line_to(top[0]-7*S, top[1]+120*S)
                     c.line_to(top[0]+7*S, top[1]+120*S); c.line_to(top[0]+7*S, top[1]+100*S); filament(c, BROWN, 9)
+            # 틈 칸(끼우는 자리)은 채우지 않고 비워 둔 채로 보이게
+            slot_mark(c, PAp, "top"); slot_mark(c, PBp, "bottom")
             # ornaments pop 8.0-9.0
             for i, (ox, oy) in enumerate(ORN):
                 for top in (PA, PB):
