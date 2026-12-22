@@ -65,6 +65,29 @@ def filament(c, col, w=11):
     c.set_source_rgb(*col); c.set_line_width(w); c.stroke_preserve()
     c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(w*0.3); c.stroke()
 
+def fill_path(P, step=13):
+    xs=[p[0] for p in P]; ys=[p[1] for p in P]
+    x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys)
+    out=[]; y=y0+step/2; k=0
+    while y<y1:
+        a,b=(x0,x1) if k%2==0 else (x1,x0)
+        out.append((a,y)); out.append((b,y+step*0.5)); y+=step; k+=1
+    return out
+
+def draw_fill(c, P, frac, col):
+    if frac<=0: return None
+    FP=fill_path(P)
+    ytr = P[0][1] + 100*S
+    c.save(); c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.close_path(); c.clip()
+    c.rectangle(0, 0, W, ytr); c.clip()
+    tip=partial(c, [p for p in FP if p[1] <= ytr+6] or FP, frac); filament(c, col, 12)
+    c.restore()
+    if frac >= 1:
+        c.save(); c.rectangle(P[0][0]-7*S, ytr, 14*S, 20*S); c.clip()
+        TP = fill_path([(P[0][0]-7*S, ytr), (P[0][0]+7*S, ytr+20*S)], 11)
+        partial(c, TP, 1); filament(c, (0.8, 0.62, 0.45), 11); c.restore()
+    return tip
+
 def guide(c, P):
     c.set_source_rgb(0.75, 0.75, 0.8); c.set_line_width(2.5); c.set_dash([10, 8])
     c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.stroke(); c.set_dash([])
@@ -104,10 +127,15 @@ def frame(t):
             c.push_group(); guide(c, PAp); guide(c, PBp)
             text(c, "A", PA[0], 1290, 44, (0.45,0.45,0.52)); text(c, "B", PB[0], 1290, 44, (0.45,0.45,0.52)); text(c, "별", W/2, 1545, 36, (0.45,0.45,0.52))
             # draw progress
-            fa = ease((t-2.0)/3.0); fb = ease((t-5.0)/3.0)
+            fa = ease((t-1.8)/1.8); fb = ease((t-3.6)/1.8)
+            ga = ease((t-5.4)/1.7); gb = ease((t-7.1)/1.7)
+            LG = (0.55, 0.86, 0.62)
             tip = None
+            t1 = draw_fill(c, PAp, ga, LG); t2 = draw_fill(c, PBp, gb, LG)
             if fa > 0: tip = partial(c, PAp, fa); filament(c, GREEN)
             if fb > 0: tip = partial(c, PBp, fb); filament(c, GREEN)
+            if 0 < ga < 1: tip = t1
+            if 0 < gb < 1: tip = t2
             # trunks brown overlay when tree done
             for k, (top, f) in enumerate(((PA, fa), (PB, fb))):
                 if f >= 1:
@@ -116,17 +144,19 @@ def frame(t):
             # ornaments pop 8.0-9.0
             for i, (ox, oy) in enumerate(ORN):
                 for top in (PA, PB):
-                    a = ease((t-8.0-i*0.08)/0.25)
+                    a = ease((t-8.8-i*0.06)/0.2)
                     if a > 0:
                         c.set_source_rgb(*ORN_COL[i]); c.arc(top[0]+ox*S, top[1]+oy*S, 13*a, 0, 2*math.pi); c.fill()
                         c.set_source_rgba(1,1,1,0.6); c.arc(top[0]+ox*S-3, top[1]+oy*S-3, 3.5*a, 0, 2*math.pi); c.fill()
-            fs = ease((t-8.6)/1.2)
+            fs = ease((t-9.0)/0.8)
             SP = []
             for i in range(11):
                 a2 = -math.pi/2 + i*math.pi/5; r2 = 60 if i % 2 == 0 else 25
                 SP.append((W/2 + r2*math.cos(a2), 1420 + r2*math.sin(a2)))
             guide(c, SP)
             if fs > 0:
+                if fs >= 1:
+                    c.save(); c.move_to(*SP[0]); [c.line_to(*p) for p in SP[1:]]; c.close_path(); c.set_source_rgb(1, 0.88, 0.45); c.fill(); c.restore()
                 st = star(c, W/2, 1420, 60, fs)
                 if fs < 1: tip = st
             if tip and t < 9.9: pen_tip(c, *tip)
