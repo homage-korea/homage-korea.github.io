@@ -668,5 +668,44 @@ def build_dosan():
         out += closing() + FOOTER + REVEAL + "</body>\n</html>\n"
         write(f"dosan/{x['slug']}/index.html", out)
 
+# ── 링크 페이지 (인스타 프로필 링크) ─────────────────────────
+# 시즌이 바뀌면 site.json season 만 고치면 색·무늬·문구가 함께 바뀐다.
+# 무늬는 season.key 의 계절(winter/spring/summer/autumn) 또는 season.links_motif 로 고른다.
+LINK_MOTIFS = {
+    "winter": ("linear-gradient(180deg,#EEF4FF 0%,#FBF8F1 55%,#F3EEFF 100%)",
+               "radial-gradient(circle,#ffffff 0 2.2px,transparent 3px),radial-gradient(circle,#D7E4FF 0 1.6px,transparent 2.4px)",
+               "38px 38px, 23px 23px"),
+    "spring": ("linear-gradient(180deg,#FFF1F4 0%,#FBF8F1 55%,#EEFBF1 100%)",
+               "radial-gradient(ellipse 3px 2px,#FFC2D1 0 2.5px,transparent 3.5px),radial-gradient(circle,#D8F3DF 0 1.6px,transparent 2.4px)",
+               "44px 40px, 27px 27px"),
+    "summer": ("linear-gradient(180deg,#E8F8FF 0%,#FBF8F1 55%,#FFF6DB 100%)",
+               "radial-gradient(circle,#BFEAFF 0 2px,transparent 3px),radial-gradient(circle,#FFE7A8 0 1.6px,transparent 2.4px)",
+               "40px 40px, 25px 25px"),
+    "autumn": ("linear-gradient(180deg,#FFF3E4 0%,#FBF8F1 55%,#F7EFE3 100%)",
+               "radial-gradient(ellipse 3px 2px,#F7C28A 0 2.5px,transparent 3.5px),radial-gradient(circle,#EED9B8 0 1.6px,transparent 2.4px)",
+               "42px 42px, 26px 26px"),
+}
+
+def build_links():
+    se = S["season"]
+    key = se.get("links_motif") or next((k for k in LINK_MOTIFS if k in se.get("key", "")), "winter")
+    bg, motif, size = LINK_MOTIFS[key]
+    a1, a2, a3 = (se.get("accent") or ["#9E7E40", "#FF8A7A", "#6CC3F5"])[:3]
+    feat = ""
+    if S.get("dosan"):
+        x = S["dosan"][-1]   # 가장 최근 도안
+        feat = (f'<a class="feat" href="/dosan/{x["slug"]}/">'
+                f'<img src="/dosan/{x["slug"]}/finished.webp" width="1200" height="1200" alt="3D펜 무료 도안 {esc(x["title"])}">'
+                f'<div class="fb"><div class="ft"><div class="fn">NEW · FREE TEMPLATE No.{x["no"]}</div>'
+                f'<div class="fh">무료 도안 「{esc(x["title"])}」</div>'
+                f'<div class="fs">{esc(x["level"])} · {esc(x["minutes"])} · A4 PDF</div></div>'
+                f'<span class="go">무료 받기</span></div></a>\n'
+                f'  <a class="more" href="/dosan/">무료 도안 전체 보기 ({len(S["dosan"])}개) →</a>')
+    t = (ROOT / "_build/links/template.html").read_text(encoding="utf-8")
+    for k, v in {"BG": bg, "MOTIF": motif + ";background-size:" + size, "A1": a1, "A2": a2, "A3": a3,
+                 "SLABEL": esc(se.get("label", "")), "SHEAD": esc(se.get("headline", "")), "FEAT": feat}.items():
+        t = t.replace("{{" + k + "}}", v)
+    write("links/index.html", t)
+
 if __name__ == "__main__":
-    build_home(); build_products(); build_school(); build_support(); build_news(); build_dosan(); build_sitemap()
+    build_home(); build_products(); build_school(); build_support(); build_news(); build_dosan(); build_links(); build_sitemap()
