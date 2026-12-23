@@ -45,6 +45,7 @@ def head(path, title, desc, og_title=None, extra=""):
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="naver-site-verification" content="a33aa1f14af84358953e6bfedf440f28cb028f40" />
+<meta name="google-adsense-account" content="ca-pub-8740563442457290">
 <meta name="author" content="오마주 HOMAGE">
 <link rel="alternate" hreflang="ko" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{url}">
