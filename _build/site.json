@@ -1,12 +1,12 @@
 {
   "_설명": "homagelab.kr 내용 원본. 시즌·소식·인스타 목록을 여기서 고치고 `python3 _build/build.py`를 돌리면 페이지가 다시 만들어진다. 밑줄(_)로 시작하는 폴더는 깃허브 Pages가 공개하지 않는다.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "season": {
     "key": "2026-winter",
     "label": "WINTER 2026",
     "kr": "겨울",
-    "headline": "겨울방학, 손으로 만드는 시간",
-    "text": "트리 장식부터 눈 결정, 작은 집까지. 펜 끝에서 나온 선 하나로 겨울 작품을 만들어 보세요.",
+    "headline": "새해, 손으로 만드는 시간",
+    "text": "복주머니·정미년 양 같은 새해 도안부터 눈 결정, 작은 집까지. 겨울방학엔 펜 끝 선 하나로 작품을 만들어 보세요.",
     "cta_label": "3D펜 보러 가기",
     "cta_href": "/products/",
     "accent": [
@@ -25,6 +25,13 @@
     "평일 10:00 ~ 16:00 카카오 채널 상담"
   ],
   "news": [
+    {
+      "date": "2026-12-25",
+      "tag": "고객지원",
+      "title": "P67 사용 안내에 어댑터 확인 방법을 더했어요",
+      "body": "빨간불만 켜지고 펜이 데워지지 않을 때 어댑터(5V 2A)를 확인하는 단계를 그림과 함께 넣었어요. 제품 인증·표시 정보도 함께 볼 수 있어요.",
+      "href": "/guide/p67/"
+    },
     {
       "date": "2026-12-25",
       "tag": "공지",
@@ -94,6 +101,26 @@
     "url": "https://www.instagram.com/homage.korea/",
     "posts": [
       {
+        "id": "DhWf7EGoe1K",
+        "kind": "reel",
+        "note": "무료 도안 정미년 양"
+      },
+      {
+        "id": "DhR5PykPfDl",
+        "kind": "reel",
+        "note": "무료 도안 눈꽃 결정"
+      },
+      {
+        "id": "DhQFbgrzucy",
+        "kind": "reel",
+        "note": "무료 도안 눈사람"
+      },
+      {
+        "id": "DhPTepDT8vM",
+        "kind": "reel",
+        "note": "무료 도안 크리스마스 트리"
+      },
+      {
         "id": "DD1l7IvSf0O",
         "kind": "reel",
         "note": "3D펜으로 만든 크리스마스트리"
@@ -102,26 +129,6 @@
         "id": "DG6_LuFySqw",
         "kind": "reel",
         "note": "3D펜 공기질 비교 실험"
-      },
-      {
-        "id": "DHI4T6wyd4g",
-        "kind": "reel",
-        "note": "3D펜 고장 없이 쓰는 법"
-      },
-      {
-        "id": "DH7sA0MyZOY",
-        "kind": "reel",
-        "note": "테두리 그리기"
-      },
-      {
-        "id": "DDhcab2SCXk",
-        "kind": "reel",
-        "note": "면 채우기 팁"
-      },
-      {
-        "id": "DI5yKa1S_ZX",
-        "kind": "reel",
-        "note": "작품 영상"
       }
     ],
     "_제외": "지난 이벤트(선착순 선물 DD4WsfZyxb5), 연예인·캐릭터 이름이 들어간 영상은 넣지 않는다"
