@@ -10,7 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = json.loads((ROOT / "_build/site.json").read_text(encoding="utf-8"))
 SITE = "https://homagelab.kr"
 KAKAO = "https://pf.kakao.com/_fWvhs/chat"
-CSSV = S["updated"].replace("-", "")
+import hashlib
+CSSV = hashlib.md5((ROOT / "css/site.css").read_bytes()).hexdigest()[:8]  # 스타일이 바뀌면 주소도 바뀌어 옛 화면이 남지 않는다
 esc = html.escape
 
 NAV = [("/products/", "Products", "상품"), ("/school/", "For Schools", "단체·기관"),
