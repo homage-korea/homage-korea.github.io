@@ -269,29 +269,23 @@ def news_items(n=None, cls="nlist"):
   </a></li>""")
     return f'<ul class="{cls}">\n' + "\n".join(li) + "\n</ul>"
 
-def insta_html(n=6):
+def insta_html():
+    """인스타 공식 「프로필 삽입」 한 칸. 최신 게시물 6개를 인스타가 직접 채우므로 도안·릴스를 올릴 때 이 영역은 고치지 않는다(토큰 불필요)."""
     ig = S["instagram"]
-    cards = []
-    for p in ig["posts"][:n]:
-        kind = "reel" if p.get("kind") == "reel" else "p"
-        link = f"https://www.instagram.com/{kind}/{p['id']}/"
-        cards.append(f"""    <figure class="ig" data-src="https://www.instagram.com/{kind}/{p['id']}/embed/">
-      <a class="ig-ph" href="{link}" target="_blank" rel="noopener"><span>▶</span><b>{esc(p.get('note',''))}</b><i>Instagram에서 보기</i></a>
-    </figure>""")
     return f"""<section class="blk insta" id="instagram">
   <div class="wrap">
     <div class="shead rv"><p class="tag">INSTAGRAM</p><h2>오늘도 만드는 중</h2><p class="sub">오마주 3D펜으로 만든 작품과 팁을 인스타그램에 올려요.</p></div>
+    <figure class="ig igp" data-src="{ig['url']}embed/">
+      <a class="ig-ph" href="{ig['url']}" target="_blank" rel="noopener"><span>▶</span><b>최신 작품 보러 가기</b><i>Instagram에서 보기</i></a>
+    </figure>
+    <div class="cta rv"><a class="btn p" href="{ig['url']}" target="_blank" rel="noopener">@{ig['handle']} 팔로우</a></div>
   </div>
-  <div class="igrow rv" aria-label="오마주 인스타그램 영상">
-{chr(10).join(cards)}
-  </div>
-  <div class="wrap"><div class="cta rv"><a class="btn p" href="{ig['url']}" target="_blank" rel="noopener">@{ig['handle']} 팔로우</a></div></div>
 </section>
 """
 
 INSTA_JS = """<script>
-/* 인스타그램 영상: 화면 가까이 오면 그때 공식 임베드를 불러온다(첫 화면을 무겁게 하지 않기 위해). 막혀 있으면 링크 카드가 그대로 남는다 */
-(function(){var f=document.querySelectorAll('.ig[data-src]');function load(el){if(el.dataset.done)return;el.dataset.done=1;var i=document.createElement('iframe');i.src=el.dataset.src;i.loading='lazy';i.title='오마주 인스타그램 영상';i.setAttribute('allowtransparency','true');i.setAttribute('scrolling','no');i.onload=function(){el.classList.add('on')};el.appendChild(i)}
+/* 인스타그램 최신 게시물(프로필 삽입): 화면 가까이 오면 그때 공식 임베드를 불러온다(첫 화면을 무겁게 하지 않기 위해). 막혀 있으면 링크 카드가 그대로 남는다 */
+(function(){var f=document.querySelectorAll('.ig[data-src]');function load(el){if(el.dataset.done)return;el.dataset.done=1;var i=document.createElement('iframe');i.src=el.dataset.src;i.loading='lazy';i.title='오마주 인스타그램 최신 게시물';i.setAttribute('allowtransparency','true');i.setAttribute('scrolling','no');i.onload=function(){el.classList.add('on')};el.appendChild(i)}
 if(!('IntersectionObserver' in window)){f.forEach(load);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'400px 400px'});f.forEach(function(e){io.observe(e)})})();
 </script>
@@ -557,7 +551,7 @@ def build_news():
 {news_items()}
 </div></section>
 """
-    out += insta_html(3) + FOOTER + REVEAL + INSTA_JS + "</body>\n</html>\n"
+    out += insta_html() + FOOTER + REVEAL + INSTA_JS + "</body>\n</html>\n"
     write("news/index.html", out)
 
 def build_sitemap():

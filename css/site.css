@@ -242,8 +242,10 @@ h1 .flow{background:linear-gradient(90deg,var(--s1,#7c6cf0),var(--s2,#2f9ee8),va
 @keyframes snow{to{transform:translateY(200px)}}
 /* instagram */
 .insta{overflow:hidden}
-.igrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc((100% - 1160px)/2)) 24px;scrollbar-width:thin}
-.ig{flex:0 0 326px;height:560px;margin:0;scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;background:var(--soft);border:1px solid var(--rule)}
+.ig{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--soft);border:1px solid var(--rule)}
+/* 프로필 삽입 높이 = 폭의 2/3(3칸 2줄) + 인스타 머리·꼬리 */
+.igp{max-width:900px;margin:0 auto;height:0;box-sizing:content-box;padding-bottom:calc(min(100%,900px)*.6667 + 213px)}
+@media(max-width:520px){.igp{padding-bottom:calc(66.67% + 188px)}}
 .ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .5s}
 .ig.on iframe{opacity:1}
 .ig-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 0% 0%,#f3eaff 0%,transparent 60%),radial-gradient(120% 90% at 100% 100%,#ffe9f1 0%,transparent 60%),#f7f8fb}
